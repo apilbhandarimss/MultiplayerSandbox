@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bvfqpjla3c4s0"]
+
+[sub_resource type="Environment" id="Environment_e2bkl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_e2bkl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t1gg8"]
+
+[node name="World" type="Node3D" unique_id=1467012523]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1191669510]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=709157198]
+environment = SubResource("Environment_e2bkl")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1217421227]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1006106821]
+mesh = SubResource("BoxMesh_e2bkl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=684044019]
+shape = SubResource("BoxShape3D_t1gg8")

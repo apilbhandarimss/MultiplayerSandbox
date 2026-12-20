@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://8kai2xlo3q4r"]
+
+[ext_resource type="Script" uid="uid://s5t5we1lkrdn" path="res://Scenes/Player/player.gd" id="1_lttrc"]
+[ext_resource type="PackedScene" uid="uid://dg45x4p7klbfi" path="res://assets/models/blocky_01_hero.glb" id="2_a3d8c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yp2ti"]
+
+[node name="Player" type="CharacterBody3D" unique_id=426591705]
+script = ExtResource("1_lttrc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=695221863]
+transform = Transform3D(0.99305606, 0, 0.11764196, 0, 1, 0, -0.11764196, 0, 0.99305606, 0, 0.960361, 0)
+shape = SubResource("CapsuleShape3D_yp2ti")
+
+[node name="blocky_01_hero" parent="." unique_id=1779353137 instance=ExtResource("2_a3d8c")]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=935621696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25652266, 0, -2.4188876)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=2062451401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=634396272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0516603, 1.17293, -2.793448)
